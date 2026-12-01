@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fffdf8" />
+    <meta
+      name="description"
+      content="20 個上班日的臺北市 YouBike 觀測，追蹤捷運站旁的零車時刻，以及再次觀察到有車的時間。"
+    />
+    <title>出了捷運，哪裡借不到車？｜News visualization・通勤觀察</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./vendor/d3.v7.min.js"></script>
+    <script defer src="./data/observations.js"></script>
+    <script defer src="./metrics.js"></script>
+    <script defer src="./story.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#ranking">跳至缺車排行</a>
+    <header class="masthead">
+      <div class="frame navline">
+        <a class="wordmark" href="#top" aria-label="通勤觀察，回到開頭"
+          ><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>通勤觀察</a
+        >
+        <span class="issue">News visualization</span>
+        <nav aria-label="專題導覽">
+          <a href="#ranking">缺車排行</a><a href="#recovery">恢復時間</a
+          ><a href="#methods">資料方法</a>
+        </nav>
+      </div>
+    </header>
+    <main id="top">
+      <div class="frame">
+        <section class="hero" aria-labelledby="headline">
+          <div class="hero-copy">
+            <p class="kicker"><span></span>資料新聞 <b>/</b> 臺北市公共自行車</p>
+            <h1 id="headline">出了捷運，<br /><em>哪裡借不到車？</em></h1>
+            <p class="standfirst">
+              平日早上七點到九點，東門站 5 號出口在 239 次有效觀測中有 16
+              次無車可借。下一輛車在十分鐘後就出現，還是要等上半小時？
+            </p>
+            <p class="dateline">
+              <span>觀測期間</span><time datetime="2025-03-03">2025.03.03</time> —
+              <time datetime="2025-03-28">03.28</time>
+            </p>
+          </div>
+          <figure class="cover">
+            <img
+              src="./media/beining.webp"
+              width="1500"
+              height="1125"
+              alt="北寧路人行道邊一排 YouBike 車柱，多數車柱上沒有自行車，遠處停著幾輛黃色自行車。"
+            />
+            <figcaption>
+              <span>臺北田徑場旁，北寧路的 YouBike 車柱。</span
+              ><span>2022 年資料照片 · ThomasYehYeh</span>
+            </figcaption>
+          </figure>
+        </section>
+        <div class="scope" aria-label="研究範圍">
+          <div><strong>20</strong><span>個上班日</span></div>
+          <div><strong>72</strong><span>座捷運站</span></div>
+          <div><strong>177</strong><span>處納入的租借站</span></div>
+        </div>
+        <section id="ranking" class="chapter" aria-labelledby="rank-title">
+          <p class="kicker"><span></span>晨間缺車</p>
+          <h2 id="rank-title">哪些捷運站旁最常空站？</h2>
+          <p class="intro">
+            同一座捷運站可以有好幾處租借站。我們每十分鐘看一次，所有納入的租借站都回報零輛，才算一次空站。切換時段，可以看見早一小時和晚一小時的差異。
+          </p>
+          <div class="controls">
+            <fieldset class="segments" id="window-controls">
+              <legend>觀察時段</legend>
+              <label
+                ><input type="radio" name="window" value="all" checked /><span
+                  >07:00–09:00</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="window" value="early" /><span>07:00–08:00</span></label
+              >
+              <label
+                ><input type="radio" name="window" value="late" /><span>08:00–09:00</span></label
+              >
+            </fieldset>
+          </div>
+          <aside class="finding" aria-live="polite">
+            <p id="rank-finding">正在讀取觀測資料…</p>
+          </aside>
+          <div class="plot-intro">
+            <div>
+              <h3>各站空站觀測率</h3>
+              <p id="rank-coverage"></p>
+            </div>
+            <div class="heat-key" aria-label="時段熱圖圖例">
+              <span>空站率 0%</span><i></i><span>≥50%</span><span class="missing-swatch"></span
+              ><span>缺測</span>
+            </div>
+          </div>
+          <p class="chart-help">
+            <span class="bar-note">排行橫條滿格為 10%。</span
+            >每列右側色塊代表一個十分鐘觀測點。點選站名可查看該站的恢復時間，點選色塊可讀取分子與分母。
+          </p>
+          <div id="rank-plot"></div>
+          <div class="rank-actions">
+            <button type="button" class="plain-button" id="rank-more" aria-expanded="false">
+              展開全部入榜站
+            </button>
+            <span class="bin-readout" id="bin-readout" aria-live="polite"
+              >選取色塊可查看該時刻的觀測筆數。</span
+            >
+          </div>
+          <details class="minor-detail">
+            <summary id="excluded-label">覆蓋不足的站點</summary>
+            <p>這些站點的有效觀測不足該時段應有筆數的八成。點選站名仍可查看其紀錄。</p>
+            <div class="chips" id="excluded-list"></div>
+          </details>
+          <details class="minor-detail">
+            <summary>回報可以沿用多久，會改變第一名嗎？</summary>
+            <p>會。固定比較 07:00–09:00，採本篇的十五分鐘上限時，東門站為 16／239，南港軟體園區站為 13／214。如果放寬到二十分鐘，南港軟體園區站為 15／224（6.70%），略高於東門站的 16／240（6.67%）。兩站的先後對資料時效很敏感。</p>
+          </details>
+          <aside class="exit-story">
+            <div class="exit-copy">
+              <p class="kicker"><span></span>出口之間</p>
+              <h3>同一站，換個出口就有車？</h3>
+              <p id="exit-narrative"></p>
+              <button class="text-action" type="button" id="see-exit">
+                查看信義安和站的逐時紀錄
+              </button>
+            </div>
+            <div id="exit-plot" class="exit-chart" aria-label="信義安和站各出口與整站空站率"></div>
+          </aside>
+        </section>
+        <section id="recovery" class="chapter recovery" aria-labelledby="recovery-title">
+          <p class="kicker"><span></span>追蹤零車事件</p>
+          <h2 id="recovery-title">是不是補車太慢？</h2>
+          <p class="intro">
+            庫存紀錄能回答「從零輛到再度看到有車，隔了多久」。一輛車可能是乘客剛還的，也可能由調度車送來。要判斷補車快慢，還要對照派車、到站、卸車紀錄及服務時限。
+          </p>
+          <aside class="finding recovery-finding"><p id="all-events" aria-live="polite"></p></aside>
+          <div class="case-controls">
+            <label for="station-selector">查看捷運站<select id="station-selector"></select></label>
+            <label for="date-selector">查看日期<select id="date-selector"></select></label>
+          </div>
+          <div class="case-summary" aria-live="polite">
+            <div><strong id="median">—</strong><span>完整事件的恢復間隔中位數</span></div>
+            <div><strong id="complete">—</strong><span>看見起點與恢復的事件</span></div>
+            <div><strong id="censored">—</strong><span>起點已知、追蹤中斷的事件</span></div>
+          </div>
+          <p id="case-note" class="method-note"></p>
+          <div class="plot-intro timeline-heading">
+            <div>
+              <h3 id="timeline-title">當日可借車數</h3>
+              <p id="timeline-subtitle"></p>
+            </div>
+            <div class="line-key">
+              <span><i class="point yes"></i>有車</span><span><i class="point no"></i>零輛</span
+              ><span><i class="missing-cross" aria-hidden="true">×</i>缺測</span>
+            </div>
+          </div>
+          <div id="timeline"></div>
+          <p class="chart-help">
+            淡色背景是所選時段。圖上每點間隔十分鐘，只連接相鄰的有效觀測。選站時優先顯示完整事件最長的一天，可切換日期。
+          </p>
+          <div class="probe">
+            <label for="time-selector"
+              >逐時讀數 <output id="time-output" for="time-selector">08:00</output></label
+            >
+            <input
+              id="time-selector"
+              aria-label="查詢當日時間"
+              type="range"
+              min="0"
+              max="24"
+              value="9"
+              step="1"
+            />
+            <div id="dock-readout" aria-live="polite"></div>
+          </div>
+          <h4 class="event-head">這一天的零車紀錄</h4>
+          <ul id="day-events" class="event-list"></ul>
+          <details class="minor-detail">
+            <summary>有了調度工單，可以怎麼查證？</summary>
+            <p>
+              用租借站編號將補車需求、派車、到站與卸車完成時間配對。分別量出需求到派車、派車到到站的時間，再用業者適用的服務時限計算逾時比例。同時比對乘客還車，才能分辨究竟是哪一輛車結束了缺車。
+            </p>
+          </details>
+        </section>
+        <section id="methods" class="chapter methods" aria-labelledby="method-title">
+          <p class="kicker"><span></span>資料與方法</p>
+          <h2 id="method-title">這些數字怎麼算？</h2>
+          <div class="methods-grid">
+            <div>
+              <h3>站點怎麼選</h3>
+              <p>
+                以臺北市 YouBike 2.0 具「捷運○○站」字首的租借站歸組，保留 21
+                份站點快照中名稱與位置一致、狀態皆為啟用的固定樣本。路名命名的鄰近站點不在此範圍。快照只足以檢查各版本的啟用狀態。
+              </p>
+            </div>
+            <div>
+              <h3>什麼算一次空站</h3>
+              <p>
+                臺北時間每十分鐘取各站最近一次、不超過十五分鐘的庫存回報。所有納入的租借站都有有效值才合計。一處缺測就整組缺測。空站率為零輛觀測數除以有效觀測數。覆蓋率達
+                80% 才排名。
+              </p>
+            </div>
+            <div>
+              <h3>缺車持續多久</h3>
+              <p>
+                先看到有車，下一個觀測點變為零輛，才有可辨識的起點。以首次觀察到零輛至首次再次觀察到有車的間隔計算。只收起點落在所選時段內的事件，可追到
+                10:30。缺測或到邊界仍未恢復者另計，起點不明者只列在逐日紀錄。
+              </p>
+            </div>
+            <div>
+              <h3>結果可以解讀到哪裡</h3>
+              <p>
+                這是 2025 年 3
+                月四週的歷史觀測，不同站的分母會因缺測而不同。兩個觀測點之間可能短暫有車或無車。中位數僅描述已看見恢復的事件。追蹤中斷可能使較長事件沒有進入統計。
+              </p>
+            </div>
+          </div>
+          <div class="sources">
+            <h3>資料來源</h3>
+            <p>
+              <a href="https://data.gov.tw/dataset/137993"
+                >臺北市政府交通局 · YouBike 2.0 即時資訊</a
+              ><span>政府資料開放授權條款第 1 版</span>
+            </p>
+            <p>
+              <a
+                href="https://github.com/tses89214/youbike-historical-data/tree/9d4d6376204aad2b6e5c77bc10dcfb6d8903d6fb"
+                >tses89214 · 歷史庫存與站點快照</a
+              ><span>固定版本 9d4d637 · MIT</span>
+            </p>
+            <p>
+              <a
+                href="https://www.dgpa.gov.tw/FileConversion?filename=dgpa%2Ffiles%2F202406%2F8106da75-4aaf-4833-a62b-1c843ce83fb4.pdf&amp;name=%E9%99%84%E8%A1%A82.pdf"
+                >行政院人事行政總處 · 114 年辦公日曆表</a
+              ><span>2025 年 3 月 3 日至 28 日，共 20 個上班日</span>
+            </p>
+            <p>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Pavement_with_a_portion_for_YouBike_parking_in_Taipei.jpg"
+                >封面攝影 · ThomasYehYeh／Wikimedia Commons</a
+              ><span
+                >2022.07.27 · WebP 縮圖並依版面裁切 ·
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span
+              >
+            </p>
+          </div>
+          <div class="downloads">
+            <a href="./downloads/station-rankings.csv" download>下載排行 CSV</a
+            ><a href="./downloads/empty-events.csv" download>下載事件 CSV</a
+            ><a id="bundle-link" href="./README.md"
+              >閱讀作業說明 README</a
+            >
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="frame">
+        <b>通勤觀察</b><span>News visualization · 資料分析與視覺化應用</span
+        ><a href="#top">回到頁首</a>
+      </div>
+    </footer>
+    <noscript>本專題使用 JavaScript 繪製互動圖表。可從資料與方法區下載 CSV 閱讀觀測數據。</noscript>
+  </body>
+</html>
