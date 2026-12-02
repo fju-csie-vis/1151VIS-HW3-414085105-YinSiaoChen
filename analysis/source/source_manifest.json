@@ -1,0 +1,211 @@
+{
+  "repository": "tses89214/youbike-historical-data",
+  "revision": "9d4d6376204aad2b6e5c77bc10dcfb6d8903d6fb",
+  "files": [
+    {
+      "path": "data/sites/2025-02-27.csv",
+      "sha": "2fc8981b1f5f64be1f6f5e4031bfdb7230266e7d",
+      "size": 243316
+    },
+    {
+      "path": "data/sites/2025-03-03.csv",
+      "sha": "e94c2b08bc6056f6a6fd4382b225b30a67fd55c0",
+      "size": 243316
+    },
+    {
+      "path": "data/sites/2025-03-05.csv",
+      "sha": "2711b6cd80d8932115496f06b528828330eb6410",
+      "size": 243316
+    },
+    {
+      "path": "data/sites/2025-03-06.csv",
+      "sha": "01a21ebdc4aa8133f4557e96e13117e678972624",
+      "size": 243784
+    },
+    {
+      "path": "data/sites/2025-03-07.csv",
+      "sha": "01a21ebdc4aa8133f4557e96e13117e678972624",
+      "size": 243784
+    },
+    {
+      "path": "data/sites/2025-03-09.csv",
+      "sha": "01a21ebdc4aa8133f4557e96e13117e678972624",
+      "size": 243784
+    },
+    {
+      "path": "data/sites/2025-03-10.csv",
+      "sha": "db10bb6c25ee75b40acb13d62c1582ce795fee48",
+      "size": 243784
+    },
+    {
+      "path": "data/sites/2025-03-11.csv",
+      "sha": "82e9b06a431af4dcbb893cb95dd2e91e24cf33c1",
+      "size": 243784
+    },
+    {
+      "path": "data/sites/2025-03-12.csv",
+      "sha": "ded1feaa41168dd5ad1980494dc0a3275d1671b8",
+      "size": 243784
+    },
+    {
+      "path": "data/sites/2025-03-13.csv",
+      "sha": "697abea3e3e33e59a9bca7dd5c9827813d8fb473",
+      "size": 243784
+    },
+    {
+      "path": "data/sites/2025-03-14.csv",
+      "sha": "7b4d28be85987e05a169c55f5514285d0ab95ea3",
+      "size": 245465
+    },
+    {
+      "path": "data/sites/2025-03-15.csv",
+      "sha": "f474f46baf9c10b370ef14001b7db237cd1f9d45",
+      "size": 245465
+    },
+    {
+      "path": "data/sites/2025-03-17.csv",
+      "sha": "2770e8758ba1556189a44701ce23db6532704c81",
+      "size": 245465
+    },
+    {
+      "path": "data/sites/2025-03-18.csv",
+      "sha": "a4464f3a4d03dbcc6ca81d3525f134332d86bcb7",
+      "size": 246666
+    },
+    {
+      "path": "data/sites/2025-03-20.csv",
+      "sha": "659f632ae1a40bfb9292954c3fd96f5f428e7603",
+      "size": 246666
+    },
+    {
+      "path": "data/sites/2025-03-21.csv",
+      "sha": "659f632ae1a40bfb9292954c3fd96f5f428e7603",
+      "size": 246666
+    },
+    {
+      "path": "data/sites/2025-03-24.csv",
+      "sha": "8bd7c1913318c0e265d377bc06e99091a707d7f3",
+      "size": 246666
+    },
+    {
+      "path": "data/sites/2025-03-25.csv",
+      "sha": "6299a44e27ccd12031fb2d65117000b62ccf5873",
+      "size": 246827
+    },
+    {
+      "path": "data/sites/2025-03-26.csv",
+      "sha": "498d7eb77406be78688860086d4853a50be9bc0c",
+      "size": 246827
+    },
+    {
+      "path": "data/sites/2025-03-27.csv",
+      "sha": "95663981089f7f05ddfc589f3df9f0e345eb8ef7",
+      "size": 246827
+    },
+    {
+      "path": "data/sites/2025-03-28.csv",
+      "sha": "5ac5e0a99463602c1de9c5a7a4c42c933aa7c2a2",
+      "size": 246961
+    },
+    {
+      "path": "data/slots/2025-03-03.csv",
+      "sha": "c6df66a0828ff5fde13122f0bafcb66a516ad8f5",
+      "size": 4774884
+    },
+    {
+      "path": "data/slots/2025-03-04.csv",
+      "sha": "42465e3c8bbde42a7f8cf9eaf5be83917837871b",
+      "size": 3598847
+    },
+    {
+      "path": "data/slots/2025-03-05.csv",
+      "sha": "12513116e9a92312758f29f0eb2f97065c599372",
+      "size": 3906917
+    },
+    {
+      "path": "data/slots/2025-03-06.csv",
+      "sha": "df42b8c4e786739f4e6a98c0befe4b3dab392172",
+      "size": 3789967
+    },
+    {
+      "path": "data/slots/2025-03-07.csv",
+      "sha": "abe86903774dd7bae662810111f12c8a164a900d",
+      "size": 4350581
+    },
+    {
+      "path": "data/slots/2025-03-10.csv",
+      "sha": "2d11c8c807e6377173e1d047b32bed4cd4ac5166",
+      "size": 4810867
+    },
+    {
+      "path": "data/slots/2025-03-11.csv",
+      "sha": "aaa4140ccca770b003be71f6b3cef70a8ed55a18",
+      "size": 4823339
+    },
+    {
+      "path": "data/slots/2025-03-12.csv",
+      "sha": "a19dac4a70437cbd810df3d3a002b0ea97d7a461",
+      "size": 4908868
+    },
+    {
+      "path": "data/slots/2025-03-13.csv",
+      "sha": "cde03ad17be49863084f5faf3f31849822fc9632",
+      "size": 4217301
+    },
+    {
+      "path": "data/slots/2025-03-14.csv",
+      "sha": "8026b70c1872194f31ea4a0f343769618190bf77",
+      "size": 4314574
+    },
+    {
+      "path": "data/slots/2025-03-17.csv",
+      "sha": "5824485fdcd9fc6b75f4e624823c020a0d8e9691",
+      "size": 4602270
+    },
+    {
+      "path": "data/slots/2025-03-18.csv",
+      "sha": "f5ad44d7f7f027a67ecf598b924bf85fbb3fcf7b",
+      "size": 4205161
+    },
+    {
+      "path": "data/slots/2025-03-19.csv",
+      "sha": "d6212e438802101353203e1c222c215ef13514a6",
+      "size": 4657431
+    },
+    {
+      "path": "data/slots/2025-03-20.csv",
+      "sha": "c4d56e8ba6c9d8ddc334dc4323f256cce7e69695",
+      "size": 4817959
+    },
+    {
+      "path": "data/slots/2025-03-21.csv",
+      "sha": "61a0af0455488156cb4a67f146f46266012b2b49",
+      "size": 4942757
+    },
+    {
+      "path": "data/slots/2025-03-24.csv",
+      "sha": "fd467c2a50eb6a3ee683caceb89b54c57d103a0a",
+      "size": 4847846
+    },
+    {
+      "path": "data/slots/2025-03-25.csv",
+      "sha": "6f02a9117c72ce0fdf0833945d7b44aef8acf97f",
+      "size": 4933057
+    },
+    {
+      "path": "data/slots/2025-03-26.csv",
+      "sha": "33312e57d42ca6d9d15c95bb4e6197ed7396ac0b",
+      "size": 4918726
+    },
+    {
+      "path": "data/slots/2025-03-27.csv",
+      "sha": "8b8b5d9176d7f4151e5a9065b5291c64d8b69bd7",
+      "size": 4956313
+    },
+    {
+      "path": "data/slots/2025-03-28.csv",
+      "sha": "aa31901efd14ca4adcecc2e58b6d830f73b0157a",
+      "size": 4765062
+    }
+  ]
+}
